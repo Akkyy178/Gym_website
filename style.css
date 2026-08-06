@@ -1,0 +1,257 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap');
+
+/* =========================
+   Global Variables
+========================= */
+
+:root {
+    --primary: #e6392f;
+    --primary-dark: #b91f18;
+    --secondary: #ffebe9;
+    --dark: #111111;
+    --dark-light: #1c1c1c;
+    --text: #666666;
+    --light-text: #999999;
+    --white: #ffffff;
+    --border: #e5e5e5;
+    --shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+}
+
+/* =========================
+   Reset and Base Styles
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    color: var(--dark);
+    background: #fafafa;
+    font-family: "Montserrat", sans-serif;
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+/* =========================
+   Typography
+========================= */
+
+h1,
+h2,
+h3 {
+    line-height: 1.2;
+}
+
+h1,
+h2 {
+    font-family: "Oswald", sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+h3 {
+    font-weight: 700;
+}
+
+.subtitle {
+    margin-bottom: 14px;
+    color: var(--primary);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+}
+
+/* =========================
+   Navigation Bar
+========================= */
+
+header {
+    position: relative;
+    z-index: 100;
+    background: var(--white);
+    border-bottom: 1px solid #eeeeee;
+}
+
+.navbar {
+    max-width: 1180px;
+    min-height: 78px;
+    margin: 0 auto;
+    padding: 0 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    color: var(--dark);
+    font-size: 1.65rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.navbar ul {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    list-style: none;
+}
+
+.navbar a {
+    position: relative;
+    padding: 8px 0;
+    color: #555555;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.navbar a::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    content: "";
+    background: var(--primary);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.navbar a:hover,
+.navbar a.active {
+    color: var(--primary);
+}
+
+.navbar a:hover::after,
+.navbar a.active::after {
+    transform: scaleX(1);
+}
+
+.menu-button {
+    display: none;
+    padding: 5px;
+    color: var(--dark);
+    background: transparent;
+    border: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+/* =========================
+   Home Hero Section
+========================= */
+
+.hero {
+    max-width: 1180px;
+    min-height: 600px;
+    margin: 0 auto;
+    padding: 80px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 70px;
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 620px;
+}
+
+.hero h1 {
+    margin-bottom: 24px;
+    color: var(--dark);
+    font-size: clamp(3.5rem, 7vw, 6.5rem);
+    font-weight: 700;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero-content > p:not(.subtitle) {
+    max-width: 525px;
+    margin-bottom: 32px;
+    color: var(--text);
+    font-size: 1.05rem;
+}
+
+.hero-card {
+    width: 350px;
+    min-width: 350px;
+    height: 400px;
+    padding: 45px 30px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    text-align: center;
+    color: var(--white);
+    background:
+        linear-gradient(145deg, rgba(230, 57, 47, 0.92), rgba(91, 10, 6, 0.96)),
+        url("images/gym.jpg") center/cover;
+    border-radius: 24px;
+    box-shadow: 0 22px 50px rgba(230, 57, 47, 0.28);
+}
+
+.hero-card::before {
+    width: 220px;
+    height: 220px;
+    position: absolute;
+    top: -75px;
+    right: -70px;
+    content: "";
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+}
+
+.hero-card::after {
+    width: 150px;
+    height: 150px;
+    position: absolute;
+    bottom: -55px;
+    left: -50px;
+    content: "";
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+}
+
+.circle {
+    width: 125px;
+    height: 125px;
+    margin-bottom: 28px;
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 50%;
+    font
